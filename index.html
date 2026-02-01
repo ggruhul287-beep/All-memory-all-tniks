@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All memories of Rohit & Montihya</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;}
+body{
+  background:linear-gradient(135deg,#ff9acb,#8fd3ff,#ffe29a);
+  color:#fff;
+  overflow-x:hidden;
+  overflow-y:auto;
+  min-height:100vh;
+  text-align:center;
+  position:relative;
+}
+
+/* ===== Hearts ===== */
+.heart{
+  position:absolute;
+  font-size:20px;
+  color:#ff3399;
+  animation:float 6s linear forwards;
+  pointer-events:none;
+}
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:0;}
+  50%{opacity:1;}
+  100%{transform:translateY(-50vh);opacity:0;}
+}
+
+/* ===== Birthday Screen ===== */
+#birthdayScreen{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+}
+#birthdayScreen h1{
+  font-size:40px;
+  background:rgba(0,0,0,.4);
+  padding:12px 25px;
+  border-radius:15px;
+  animation:fadeScale 2s infinite alternate;
+}
+@keyframes fadeScale{
+from{transform:scale(.95)}
+to{transform:scale(1.05)}
+}
+#birthdayScreen button{
+  margin-top:25px;
+  padding:12px 35px;
+  border:none;
+  border-radius:30px;
+  background:#ff3399;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+}
+
+/* ===== Password Screen ===== */
+#passwordScreen{
+  display:none;
+  height:100vh;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9acb80,#8fd3ff80);
+  backdrop-filter:blur(12px);
+  animation:fadeScreen 0.7s ease-in-out;
+}
+@keyframes fadeScreen{
+from{opacity:0; transform:scale(0.95);}
+to{opacity:1; transform:scale(1);}
+}
+#passwordScreen input{
+  padding:15px;
+  border-radius:25px;
+  border:none;
+  text-align:center;
+  font-size:18px;
+  background:rgba(255,255,255,0.1);
+  color:#fff;
+  box-shadow:0 0 15px #ff66b2 inset;
+  outline:none;
+}
+#passwordScreen button{
+  margin-top:20px;
+  padding:12px 35px;
+  border:none;
+  border-radius:25px;
+  background:#ff3399;
+  color:#fff;
+  font-size:20px;
+  cursor:pointer;
+  box-shadow:0 0 20px #ff66cc;
+  transition:all 0.3s ease;
+}
+#passwordScreen button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 30px #ff99cc;
+}
+
+/* ===== I Love You Sequence ===== */
+#loveSequence{
+  display:none;
+  font-size:60px;
+  font-weight:bold;
+  color:#ff3399;
+  cursor:pointer;
+  opacity:0;
+  transition:opacity 0.5s;
+  text-shadow:0 0 15px #ff3399,0 0 25px #ff66cc;
+  position:relative;
+  z-index:10;
+  animation:glowText 1s infinite alternate;
+}
+@keyframes glowText{
+0%{text-shadow:0 0 15px #ff3399,0 0 25px #ff66cc;}
+50%{text-shadow:0 0 25px #ff99cc,0 0 35px #ff66cc;}
+100%{text-shadow:0 0 15px #ff3399,0 0 25px #ff66cc;}
+}
+
+/* ===== Book modal ===== */
+#book{
+  display:none;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:85%;
+  max-width:600px;
+  max-height:80%;
+  overflow-y:auto;
+  background:#111;
+  border-radius:15px;
+  padding:25px;
+  box-shadow:0 0 40px #ff3399;
+  animation:openBook .5s forwards;
+  color:#ff66cc;
+}
+@keyframes openBook{
+to{transform:translate(-50%,-50%) scale(1);}
+}
+#book h2{text-align:center;margin-bottom:15px;}
+#book p{
+  opacity:0;
+  animation:fadeText 1s forwards;
+  margin-bottom:10px;
+  line-height:1.6;
+}
+@keyframes fadeText{to{opacity:1}}
+#bookClose{
+  position:absolute;
+  top:10px;
+  right:15px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  color:#ff3399;
+  font-size:22px;
+}
+
+/* ===== Confetti ===== */
+.confetti{
+  position:fixed;
+  width:10px;
+  height:10px;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0.9;
+  animation:fall 3s linear forwards;
+  border-radius:50%;
+}
+@keyframes fall{
+  0%{transform:translateY(0) rotate(0deg);}
+  100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* ===== Sparkles ===== */
+.sparkle{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:white;
+  border-radius:50%;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0.8;
+  animation:sparkleAnim 2s linear infinite;
+}
+@keyframes sparkleAnim{
+0%{transform:scale(0.5) translateY(0) translateX(0);}
+50%{transform:scale(1) translateY(-10px) translateX(10px);}
+100%{transform:scale(0.5) translateY(0) translateX(0);}
+}
+
+#heartsContainer{
+  position:absolute;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+</style>
+</head>
+<body>
+
+<div id="heartsContainer"></div>
+
+<!-- Birthday Screen -->
+<div id="birthdayScreen">
+<h1>🎉 Happy Birthday Madam ji 🎂💖</h1>
+<button onclick="goPassword()">❤️</button>
+</div>
+
+<!-- Password Screen -->
+<div id="passwordScreen">
+<h2>🔐 Enter Password</h2>
+<input type="password" id="passwordInput" placeholder="Enter password">
+<button onclick="checkPassword()">Unlock ❤️</button>
+</div>
+
+<!-- I Love You Sequence -->
+<div id="loveSequence">I ❤️ YOU</div>
+
+<!-- Book -->
+<div id="book">
+<button id="bookClose">✖</button>
+<h2>📖 Rohit & Montihya Memory Book</h2>
+<p>🗓️ ২০ — প্রথম কথা, প্রথম দিনেই Best Friend 🤝💞</p>
+<p>🗓️ ২১ — কোনো কথা হয়নি 🖤</p>
+<p>🗓️ ২৩ — তার দুঃখের খবর, আমার দুঃখের খবর 😔</p>
+<p>🗓️ ২৪ — তার BF ফিরে আসলো, আবার সেদিনই চলে গেছে 💔</p>
+<p>🗓️ ২৫ — আমি সান্ত্বনা দিলাম, সে বলল “মানুষ সব এক” 😢</p>
+<p>🗓️ ২৬ — সে propose করছে 💍 This is the best moment of my life ❤️</p>
+<p>🗓️ ২৯ — তার হাত কেটে গেছে, আমার কষ্ট 😞</p>
+<p>🗓️ ৩১ — সাইকেল থেকে পড়ে আবার হাত কাটছে 💔</p>
+<p>🤲 আমি চাই তার জন্মদিন ভালোভাবে যাক — আল্লাহর কাছে এটাই আমার দোয়া</p>
+<p>😢 ৩১ — হারানোর ভয়, আমি কেঁদেছি</p>
+<p>💔 সে এখনো তার ex কে পুরোপুরি ভুলতে পারেনি</p>
+<p>🎂 Happy Birthday Madam ji ❤️</p>
+</div>
+
+<!-- Sound effects -->
+<audio id="voiceLove" src="https://www.soundjay.com/human/sounds/i-love-you-1.mp3" preload="auto"></audio>
+<audio id="bookSound" src="https://www.soundjay.com/buttons/sounds/success.mp3" preload="auto"></audio>
+
+<script>
+// Hearts
+const heartsContainer = document.getElementById("heartsContainer");
+let currentHearts = 0;
+setInterval(()=>{
+  if(currentHearts>=15) return;
+  currentHearts++;
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText = ["❤️","💖","💘","💝"][Math.floor(Math.random()*4)];
+  h.style.left = Math.random()*100+"vw";
+  h.style.fontSize = (15+Math.random()*20)+"px";
+  heartsContainer.appendChild(h);
+  setTimeout(()=>{h.remove();currentHearts--},6000);
+},600);
+
+// Confetti
+function createConfetti(){
+  for(let i=0;i<70;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},90%,65%)`;
+    c.style.width=(5+Math.random()*10)+"px";
+    c.style.height=c.style.width;
+    c.style.animationDuration=(2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// Sparkles
+function createSparkles(){
+  for(let i=0;i<40;i++){
+    const s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.width=(3+Math.random()*4)+"px";
+    s.style.height=s.style.width;
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  }
+}
+
+// Navigation
+function goPassword(){
+  document.getElementById("birthdayScreen").style.display="none";
+  document.getElementById("passwordScreen").style.display="flex";
+}
+
+function checkPassword(){
+  const input=document.getElementById("passwordInput").value;
+  if(input==="love you madam"){
+    document.getElementById("passwordScreen").style.display="none";
+    startLoveSequence();
+  }else{
+    alert("Wrong Password 😢");
+  }
+}
+
+document.getElementById("passwordInput").addEventListener("keypress",e=>{
+  if(e.key==="Enter") checkPassword();
+});
+
+// I Love You Sequence
+const loveDiv = document.getElementById("loveSequence");
+function startLoveSequence(){
+  loveDiv.style.display="block";
+  const steps = ["1","2","3","I ❤️ YOU"];
+  let i=0;
+  loveDiv.innerText = steps[i];
+  loveDiv.style.opacity=1;
+  const interval = setInterval(()=>{
+    i++;
+    if(i>=steps.length){
+      clearInterval(interval);
+      loveDiv.style.cursor="pointer";
+      createConfetti();
+      createSparkles();
+      document.getElementById("voiceLove").play();
+      loveDiv.addEventListener("click",()=>{
+        document.getElementById("bookSound").play();
+        document.getElementById("book").style.display="block";
+      }, {once:true});
+      return;
+    }
+    loveDiv.innerText = steps[i];
+    if(steps[i]==="I ❤️ YOU"){ createConfetti(); createSparkles();}
+  },800);
+}
+
+// Book Close
+document.getElementById("bookClose").addEventListener("click",()=>{document.getElementById("book").style.display="none";});
+</script>
+</body>
+</html>
